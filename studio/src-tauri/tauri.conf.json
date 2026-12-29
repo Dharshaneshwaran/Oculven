@@ -1,0 +1,25 @@
+{
+  "productName": "Oculven Studio",
+  "version": "0.1.0",
+  "identifier": "app.oculven.studio",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run dev"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Oculven Studio",
+        "width": 1180,
+        "height": 810,
+        "minWidth": 850,
+        "minHeight": 635
+      }
+    ]
+  },
+  "bundle": {
+    "active": false
+  }
+}

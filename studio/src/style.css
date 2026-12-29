@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+body{background:#fff;color:#1a1a19;font:15px 'Segoe UI',sans-serif}
+main{width:min(93%,1440px);margin:auto}
+header,.connection,.line,.brand,.stickrow,nav,.steps{display:flex;align-items:center}
+header{height:72px;border-bottom:1px solid #deddd8;gap:18px}
+.brand{font-size:25px;letter-spacing:-1.2px;font-weight:650;gap:10px}
+.sub{border-left:1px solid #ddd;padding-left:18px;color:#696760}
+.connection{margin-left:auto;font-size:13px;gap:12px}
+i{width:7px;height:7px;background:#a19e96;border-radius:50%}i.on{background:#238955}
+button,select{background:white;color:inherit;font:500 14px 'Segoe UI';border:1px solid #dcdad3;border-radius:7px;padding:9px 16px;cursor:pointer;transition:background .15s}
+button:hover{background:#f0eee7}
+.dark{background:#191916;color:white;border-color:#191916}.dark:hover{background:#393834}.dark:active{background:#bb3c0c}
+button:disabled{opacity:.55;cursor:default}
+section{display:grid;grid-template-columns:minmax(300px,29%) 1fr;gap:4.5%;padding:28px 0;min-height:clamp(500px,calc(100vh - 250px),890px)}
+aside{align-self:center;position:relative}
+h1,h2{font-size:clamp(39px,4.25vw,68px);margin:0;font-weight:550;letter-spacing:-.066em;line-height:1.05}
+em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.07em}
+h2{font-size:40px;margin-top:18px}
+p{color:#66635e;line-height:1.55;margin:13px 0 22px}
+.tabs{display:flex;padding:4px;background:#f2f2f0;border-radius:9px}
+.tabs button{flex:1;border:none;background:none;padding:7px}
+.tabs .active{background:white;box-shadow:0 1px 4px #0002}
+.stickrow{justify-content:space-between;margin:18px 0}
+.stick{width:min(14vw,184px);aspect-ratio:1;touch-action:none;cursor:grab;position:relative;border-radius:100%;background:linear-gradient(transparent 49.7%,#ccc9bf 50%,transparent 50.4%),linear-gradient(90deg,transparent 49.7%,#ccc9bf 50%,transparent 50.4%),repeating-radial-gradient(circle closest-side,#f8f7f3 0 23%,#dedbd2 24% 25%);border:1px solid #cfccc3}
+.stick b{position:absolute;width:24%;aspect-ratio:1;background:radial-gradient(circle at 36% 23%,#ff9957,#ef5016 60%,#ba3003);border-radius:50%;transform:translate(-50%,-50%);box-shadow:1px 5px 8px #77300042}
+.axes label{display:block;font-size:14px;margin:15px 0}
+input{accent-color:#dc4b1c;vertical-align:middle}input[type=range]{width:100%;margin:12px 0;cursor:pointer}
+.line,.steps{justify-content:space-between}
+.wide{width:100%;margin-top:8px;padding:12px;touch-action:none}
+small{display:block;color:#984015;margin-top:9px;min-height:18px}
+article{display:flex;flex-direction:column;padding:16px 20px;background:radial-gradient(#dededb .65px,transparent .85px) 0 0/17px 17px,#f7f7f5;border:1px solid #e7e4dd;border-radius:13px}
+code{font:13px Consolas,monospace;color:#605f56}
+strong,.chosen code{color:#c94312;font-weight:500}
+.model{position:relative;flex:1;cursor:grab;background:radial-gradient(ellipse 44% 10% at 50% 76%,#413b2b25,transparent)}
+.views{display:flex;gap:6px;justify-content:center;margin:0 0 14px}.views button{padding:5px 11px;font-size:12px}.credit{font:12px Consolas;border:0;background:transparent;color:#605f56;padding:3px}.model[data-error]::after{content:attr(data-error);position:absolute;top:45%;left:15%;color:#b33018}
+canvas{position:absolute;inset:0}
+footer{padding:18px 0 25px;border-top:1px solid #deddd8}
+footer span{font-size:13px;color:#727065}
+nav{gap:9px;margin-top:14px}
+
+nav span{margin-left:auto}
+.chosen{border-color:#ee602a;background:#fff2e9}
+.mark{width:100%;margin-top:8px}
+.steps button{flex:1;margin:3px}
+h3{font:28px Consolas;margin:14px 0}
+.back{border:none;padding-left:0;background:none}
+
+.usbHint{color:#676863;border-left:1px solid #ddd;padding-left:14px}
+.coords{display:flex;gap:17px;margin-bottom:18px}
+.coords code{display:block;margin-bottom:3px;color:#757571}
+.coords output{font:17px Consolas;display:block;min-width:46px}
+.axes label{margin:11px 0;color:#494945}
+input[type=checkbox]{width:15px;height:15px;margin:0 7px 0 0}
+.stick{box-shadow:0 2px 4px #0000000d,inset 0 0 0 5px #ffffff94;border:1px solid #cccac5}
+.stick:active,.model:active{cursor:grabbing}
+.stick b{pointer-events:none}
+button:focus-visible,.stick:focus-visible{outline:2px solid #df571e;outline-offset:3px}
+.views{align-self:center;gap:1px;background:#fff;padding:3px;border-radius:9px;border:1px solid #e1e0db;box-shadow:0 2px 5px #00000009}
+.views button{border:none;padding:7px 15px;color:#52534f;font-size:13px}
+.views button[aria-pressed=true]{color:white;background:#252624}
+article>.line:first-child>code strong{color:#242522;font:600 16px 'Segoe UI'}
+article>.line:first-child button{padding:7px 14px}
+footer b{font-size:17px;font-weight:600}
+nav{gap:0;border:1px solid #dededb;border-radius:11px;overflow:hidden}
+nav button{flex:1;text-align:left;border:none;border-right:1px solid #e3e2df;border-radius:0;padding:13px 18px 16px;line-height:1.65;font-size:15px}
+nav button:last-child{border:0}
+nav button:hover,nav button.chosen{background:#fff5ef}
+nav button:focus-visible{outline-offset:-3px}
+.channel{display:flex;align-items:center;margin-bottom:2px}
+.channel code{font-size:12px;letter-spacing:.06em}
+.travel{background:#e9e8e4;height:3px;margin-top:11px;border-radius:3px;overflow:hidden}
+.travel div{background:#777771;height:100%;transition:width .15s}
+nav button:is(:hover,.chosen) .travel div{background:#e65c27}
+@media(max-width:1020px){main{width:95%}section{gap:3%}.views button{padding:6px 9px}nav button{padding:10px;font-size:14px}.caption code{font-size:11px}}
+@media(max-height:770px){header{height:58px}section{padding:15px 0;min-height:440px}.stick{width:135px}.stickrow{margin:10px 0}footer{padding:10px 0}p{margin:10px 0}h1{font-size:42px}nav{margin-top:9px}nav button{padding-block:8px}.travel{margin-top:6px}}
+@media(max-width:790px){section{display:flex;flex-direction:column;gap:20px}article{order:-1;height:420px;padding:10px}aside{width:min(100%,430px)}nav{display:grid;grid-template-columns:repeat(3,1fr)}.sub,.usbHint,footer .line span{display:none}.stick{width:160px}.views button{padding:5px 4px;font-size:11px}.caption code,.credit{font-size:10px}header{gap:4px}.brand{font-size:21px}}

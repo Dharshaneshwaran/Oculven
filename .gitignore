@@ -1,0 +1,20 @@
+# Local application, original snapshot and generated files
+/01-Controller/
+/local/
+/build/
+*.settings
+*.exe
+*.msi
+*.elf
+*.hex
+*.bin
+*.eep
+*.log
+__pycache__/
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!/studio/public/eyemech-a.bin

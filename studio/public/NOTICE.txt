@@ -1,0 +1,6 @@
+eyemech-a.bin
+Derived from EyeMech ε3.2 MG90s - A.3mf by Will Cogley / NM Robotics.
+Converted and reassembled for Oculven Studio. Component placement and motion adapted, PCB holders omitted.
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Original design information https://nmrobotics.com/
