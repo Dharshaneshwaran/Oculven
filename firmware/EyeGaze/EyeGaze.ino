@@ -1,4 +1,6 @@
 // Adapted from Will Cogley's EyeMechEpsilon3.py, EyeMech epsilon 3.2.
+// Original: https://willcogley.notion.site/?p=1af24779b64d80b19edfdd795d4b90e5&pm=c
+// Changes: ported from Pico MicroPython to Arduino C++, PCA9685 output, serial control, EEPROM calibration.
 // Uno/PCA9685 port, automatic gaze, lid tracking and blinking.
 // CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/
 #include <Wire.h>

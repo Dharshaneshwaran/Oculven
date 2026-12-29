@@ -67,8 +67,8 @@ The prototype was tested with an Uno R3, six MG90S servos and a PCA9685. [Engine
 
 ## Origin and licensing
 
-Will Cogley designed EyeMech ε3.2 and wrote the original MicroPython movement code. Oculven adds the Windows controller, Uno/PCA9685 port, serial interface and calibration workflow. This is an independent adaptation.
+Oculven is built on **EyeMech ε3.2** by **Will Cogley** ([official EyeMech page](https://willcogley.notion.site/?p=1af24779b64d80b19edfdd795d4b90e5&pm=c), [NM Robotics](https://nmrobotics.com/)). He designed the mechanism and wrote the original MicroPython movement code. Oculven adds the Windows controller, Uno/PCA9685 port, serial interface and calibration workflow. This is an independent adaptation.
 
-The independent desktop controller and project tooling are available under MIT. The adapted firmware retains **CC BY-NC-SA 4.0**, including its noncommercial restriction. Read the [license map](LICENSE.md) and [credits](THIRD_PARTY_NOTICES.md) before reuse.
+The independent desktop controller and project tooling are available under MIT. Oculven Studio loads a model derived from Will Cogley's printable parts, which stays under CC BY-NC-SA 4.0 and is not for commercial use. The adapted firmware retains **CC BY-NC-SA 4.0**, including its noncommercial restriction. Read the [license map](LICENSE.md) and [credits](THIRD_PARTY_NOTICES.md) before reuse.
 
 See [Contributing](CONTRIBUTING.md) for test expectations and change guidelines.
