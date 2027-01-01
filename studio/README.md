@@ -12,7 +12,7 @@ Drag the orange stick, rotate and zoom the rig, or choose Explode. Select a moto
 
 ## Ultra mode
 
-Ultra makes the eyes follow a person seen by the computer's webcam. Choose Ultra in the Gaze control tabs and allow camera access when the browser asks. Studio finds the largest face in the image and steers both gaze axes toward it, in the simulator and, when connected, through the Uno. Lids keep the Lid opening setting and Hold to blink still works. If the face leaves the image for about a second, the gaze returns to center. Dragging the stick, or choosing Manual, Auto or Closed, ends Ultra and turns the camera off. The video stays on the computer and is not recorded or sent anywhere.
+Ultra makes the eyes follow a person seen by the computer's webcam. Choose Ultra in the Gaze control tabs and allow camera access when the browser asks. Studio finds the largest face in the image and steers both gaze axes toward it, in the simulator and, when connected, through the Uno. Lids keep the Lid opening setting. In Ultra the eyes also blink at random, about every 2.5 to 6 seconds, and sometimes twice in a row. Hold to blink still works. If the face leaves the image for about a second, the gaze returns to center. Dragging the stick, or choosing Manual, Auto or Closed, ends Ultra and turns the camera off. The video stays on the computer and is not recorded or sent anywhere.
 
 If the eyes move the wrong way, tick Reverse X or Reverse Y. Face detection uses the MediaPipe Face Detector (Apache-2.0, BlazeFace short-range model). Its files are in `public/mediapipe/`, so it works offline. The camera needs `localhost` or HTTPS.
 

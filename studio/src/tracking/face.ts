@@ -25,6 +25,11 @@ function load() {
  return detector
 }
 
+// Loads the detector ahead of time, while nothing is connected. Loading blocks the page for a moment, which would stall a live Uno link.
+export function preload() {
+ load().catch(() => {})
+}
+
 // Opens the camera and calls onGaze about every frame. onState reports what the user should be told.
 export async function startTracking(
  video: HTMLVideoElement,

@@ -7,6 +7,7 @@ import {Header} from './components/Header'
 import {Viewer} from './components/Viewer'
 import {connect, send, stop} from './serial/session'
 import {native, ports, tauriTransport} from './serial/tauri'
+import {preload} from './tracking/face'
 import type {Transport} from './serial/transport'
 import {requestPort, webTransport} from './serial/webSerial'
 
@@ -17,7 +18,7 @@ export function App() {
  const [list, setList] = useState<string[]>([]), [port, select] = useState(''), [status, setStatus] = useState('Simulator')
  const [note, say] = useState(''), [pulse, setPulse] = useState<number | null>(null), [armed, arm] = useState(false)
  const [table, setTable] = useState(defaults), [flip, reverse] = useState([false, false])
- const limits = useRef(defaults.map(r => r.slice())), selected = useRef(-1), ultra = useRef(false)
+ const limits = useRef(defaults.map(r => r.slice())), selected = useRef(-1), ultra = useRef(false), seen = useRef(0), blinkUntil = useRef(0), blinkNow = useRef(() => {})
  ultra.current = mode === 'Ultra'
  const live = status === 'Connected', busy = status === 'Connecting', sim = status === 'Simulator'
 
@@ -25,6 +26,10 @@ export function App() {
   if (native) ports().then(setList).catch(e => say(String(e)))
  }
  useEffect(refresh, [])
+ useEffect(() => {
+  const timer = setTimeout(preload, 1500)
+  return () => clearTimeout(timer)
+ }, [])
 
  function pick(i: number) {
   selected.current = i
@@ -110,10 +115,28 @@ export function App() {
  // Ultra mode. Steers from the camera without leaving Ultra. The Uno stops following after about 1.5 s without J commands, so this is called every frame.
  function follow(x: number, y: number) {
   if (busy) return
+  seen.current = performance.now()
+  // A J command would reopen the lids, so hold gaze commands while a blink is in progress.
+  if (seen.current < blinkUntil.current) return
   const sx = flip[0] ? -x : x, sy = flip[1] ? -y : y
   if (sim) setPose([sx, 1, 1, 1, 1, sy].map((v, i) => i && i < 5 ? opening / 80 : v))
   send('J ' + Math.round(90 + 50 * sx) + ' ' + Math.round(90 + 50 * sy))
  }
+
+ // Ultra blinks at random like a person: about every 2.5 to 6 s, and one time in six twice in a row. Waits for the camera to be tracking first.
+ useEffect(() => {
+  if (mode !== 'Ultra') return
+  let timer = 0
+  const wait = (ms: number, next: () => void) => {timer = window.setTimeout(next, ms)}
+  const schedule = () => wait(2500 + Math.random() * 3500, () => {
+   if (performance.now() - seen.current > 500) return schedule()
+   blinkNow.current()
+   if (Math.random() < 1 / 6) wait(320, () => {blinkNow.current(); schedule()})
+   else schedule()
+  })
+  schedule()
+  return () => clearTimeout(timer)
+ }, [mode])
 
  function cameraFailed(msg: string) {
   setMode('Manual')
@@ -142,11 +165,13 @@ export function App() {
 
  function blink() {
   if (busy) return
+  if (ultra.current) blinkUntil.current = performance.now() + 180
   triggerBlink(id => id + 1)
   if (!ultra.current) setMode('Manual')
   send('B')
   if (sim) setPose(p => [p[0], 0, 0, 0, 0, p[5]])
  }
+ blinkNow.current = blink
 
  function preview(n: number) {
   if (sim) {
