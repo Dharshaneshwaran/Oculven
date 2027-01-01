@@ -2,13 +2,13 @@
 
 *Eyes brought to life through motion.*
 
-Control a six-servo animatronic eye mechanism from Windows using an Arduino Uno R3 and a PCA9685. Drag the 3D joystick to steer both eyes, hold **Space** to blink, or switch to automatic gaze. Tune each eyelid from the desktop and save its travel limits directly to the Uno.
+Control a six-servo animatronic eye mechanism from Windows using an Arduino Uno R3 and a PCA9685. Drag the joystick to steer both eyes, hold to blink, or switch to automatic gaze. Tune each eyelid from the desktop and save its travel limits directly to the Uno.
 
 [Build and run](docs/build.md) · [Wire the hardware](docs/hardware.md) · [Calibrate](docs/calibration.md) · [Serial protocol](docs/protocol.md) · [Licensing](LICENSE.md)
 
-![Oculven desktop controller with a 3D joystick, two rendered eyes and motor calibration controls](docs/controller.png)
+![Oculven Studio showing the gaze joystick, mode switch, lid opening slider, the 3D EyeMech assembly and six motor calibration channels](docs/studio.png)
 
-*Offline preview rendered by the Windows app with sample driver values. The mechanism has no physical position sensors.*
+*Oculven Studio in simulator mode. USB control works in Chrome and Edge and in the Windows desktop app. The mechanism has no physical position sensors.*
 
 ## Why individual calibration matters
 
@@ -35,9 +35,23 @@ flowchart LR
 
 ## Choose a controller
 
-Use [Oculven Studio](studio/README.md) for the interactive Three.js assembly and offline simulator, or the classic WPF app below. Close one before connecting the other to USB.
+Use [Oculven Studio](studio/README.md) for the interactive Three.js assembly, or the classic WPF app below. Studio runs in Chrome or Edge, with an offline simulator, and also as a Windows desktop app. Close one controller before connecting another to USB.
 
-## Start with the desktop app
+To run Studio in a browser, install Node.js and run these commands.
+
+```bat
+cd studio
+npm ci
+npm run dev
+```
+
+Open the address Vite prints, usually `http://localhost:5173`. Choose Connect to pick the Uno in the browser's port dialog. See the [Studio guide](studio/README.md) for the desktop build and details.
+
+## Start with the classic desktop app
+
+![Classic WPF controller with a 3D joystick, two rendered eyes and motor calibration controls](docs/controller.png)
+
+*Offline preview rendered by the classic Windows app with sample driver values.*
 
 On Windows with the .NET Framework 4.x compiler and WPF installed, run these commands from the repository root in Command Prompt.
 

@@ -74,3 +74,7 @@ nav button:is(:hover,.chosen) .travel div{background:#e65c27}
 @media(max-width:1020px){main{width:95%}section{gap:3%}.views button{padding:6px 9px}nav button{padding:10px;font-size:14px}.caption code{font-size:11px}}
 @media(max-height:770px){header{height:58px}section{padding:15px 0;min-height:440px}.stick{width:135px}.stickrow{margin:10px 0}footer{padding:10px 0}p{margin:10px 0}h1{font-size:42px}nav{margin-top:9px}nav button{padding-block:8px}.travel{margin-top:6px}}
 @media(max-width:790px){section{display:flex;flex-direction:column;gap:20px}article{order:-1;height:420px;padding:10px}aside{width:min(100%,430px)}nav{display:grid;grid-template-columns:repeat(3,1fr)}.sub,.usbHint,footer .line span{display:none}.stick{width:160px}.views button{padding:5px 4px;font-size:11px}.caption code,.credit{font-size:10px}header{gap:4px}.brand{font-size:21px}}
+
+
+.ultra{margin-top:14px}
+.ultra video{display:block;width:100%;max-width:220px;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);background:#191916;border-radius:9px}

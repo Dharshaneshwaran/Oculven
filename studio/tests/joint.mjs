@@ -1,4 +1,4 @@
-﻿import {joint} from '../src/joint.ts'
+import {joint} from '../src/scene/joint.ts'
 import assert from 'node:assert/strict'
 let worst=0
 for(let ch=1;ch<=4;ch++){

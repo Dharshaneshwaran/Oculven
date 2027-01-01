@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import {sequence} from '../src/disassembly.ts'
+import {sequence} from '../src/scene/disassembly.ts'
 for(const rate of [30,60,120,144]){
  const next=sequence()
  let prev=next(0,false)
